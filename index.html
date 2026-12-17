@@ -1,1 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>District 9 Basketball Dashboard</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6fa;
+    margin: 0;
+    color: #183047;
+}
+
+header {
+    background: #123d5f;
+    color: white;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.panel {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.filter {
+    display: flex;
+    flex-direction: column;
+}
+
+select, input, button {
+    padding: 9px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #0878b9;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.week {
+    background: #d8eefb;
+    padding: 12px;
+    margin-top: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #dcecf7;
+    text-align: left;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.game-card {
+    display: none;
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+@media(max-width:700px) {
+    table {
+        display: none;
+    }
+
+    .game-card {
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏀 District 9 Basketball Schedules</h1>
+<p>Boys & Girls Weekly Schedule Dashboard</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+
+<div class="filters">
+
+<div class="filter">
+<label>Home / Away</label>
+<select id="homeAway">
+<option value="All">All</option>
+<option value="Home">Home</option>
+<option value="Away">Away</option>
+</select>
+</div>
+
+<div class="filter">
+<label>Played</label>
+<select id="played">
+<option value="All">All</option>
+<option value="1">Played</option>
+<option value="0">Upcoming</option>
+</select>
+</div>
+
+<div class="filter">
+<label>My Teams</label>
+<select id="myTeams">
+<option value="All">All Teams</option>
+<option value="1">My Teams</option>
+</select>
+</div>
+
+<div class="filter">
+<label>Gender</label>
+<select id="gender">
+<option value="All">Boys & Girls</option>
+<option value="Boys">Boys</option>
+<option value="Girls">Girls</option>
+</select>
+</div>
+
+<div class="filter">
+<label>Search Team</label>
+<input type="text" id="teamSearch" placeholder="Team name">
+</div>
+
+<button onclick="loadSchedules()">🔄 Refresh</button>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Weekly Games</h2>
+
+<div id="scheduleContainer">
+Loading schedules...
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let games = [];
+
+async function loadSchedules() {
+
+    const container = document.getElementById("scheduleContainer");
+
+    container.innerHTML = "Loading schedules...";
+
+    try {
+
+        const response = await fetch("data.json?t=" + Date.now());
+
+        if (!response.ok) {
+            throw new Error("Schedule data not available yet.");
+        }
+
+        games = await response.json();
+
+        displaySchedules();
+
+    } catch(error) {
+
+        container.innerHTML =
+            "No schedule data available yet. We will connect the live data next.";
+
+    }
+
+}
+
+function displaySchedules() {
+
+    const container = document.getElementById("scheduleContainer");
+
+    container.innerHTML = "";
+
+    const homeAway = document.getElementById("homeAway").value;
+    const played = document.getElementById("played").value;
+    const myTeams = document.getElementById("myTeams").value;
+    const gender = document.getElementById("gender").value;
+    const search = document.getElementById("teamSearch").value.toLowerCase();
+
+    let filtered = games.filter(game => {
+
+        if(homeAway !== "All" && game.homeAway !== homeAway) return false;
+
+        if(played !== "All" && String(game.played) !== played) return false;
+
+        if(myTeams !== "All" && String(game.myTeams) !== myTeams) return false;
+
+        if(gender !== "All" && game.gender !== gender) return false;
+
+        if(search &&
+           !game.home.toLowerCase().includes(search) &&
+           !game.visitor.toLowerCase().includes(search)) return false;
+
+        return true;
+
+    });
+
+    const weeks = {};
+
+    filtered.forEach(game => {
+
+        if(!weeks[game.week]) {
+            weeks[game.week] = [];
+        }
+
+        weeks[game.week].push(game);
+
+    });
+
+    Object.keys(weeks).sort().forEach(week => {
+
+        const weekDiv = document.createElement("div");
+
+        weekDiv.className = "week";
+        weekDiv.textContent = "Week of " + week + " (" + weeks[week].length + " games)";
+
+        container.appendChild(weekDiv);
+
+        const table = document.createElement("table");
+
+        table.innerHTML = `
+        <tr>
+            <th>Date</th>
+            <th>Boys/Girls</th>
+            <th>Home</th>
+            <th>Visitor</th>
+            <th>Results</th>
+        </tr>
+        `;
+
+        weeks[week].forEach(game => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${game.date}</td>
+                <td>${game.gender}</td>
+                <td>${game.home}</td>
+                <td>${game.visitor}</td>
+                <td>${game.results || ""}</td>
+            `;
+
+            table.appendChild(row);
+
+            const card = document.createElement("div");
+
+            
