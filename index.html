@@ -254,6 +254,9 @@ function displaySchedules() {
 
     });
 
+    Object.keys(weeks).forEach(week => {
+    weeks[week].sort((a, b) => a.date.localeCompare(b.date));
+});
     Object.keys(weeks).sort().forEach(week => {
 
         const weekDiv = document.createElement("div");
