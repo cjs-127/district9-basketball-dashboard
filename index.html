@@ -220,21 +220,27 @@ function displaySchedules() {
 
     let filtered = games.filter(game => {
 
-        if(homeAway !== "All" && game.homeAway !== homeAway) return false;
+    if (homeAway !== "All" &&
+        game.homeAway !== homeAway) return false;
 
-        if(played !== "All" && String(game.played) !== played) return false;
+    if (played !== "All" &&
+        String(game.played) !== played) return false;
 
-        if(myTeams !== "All" && String(game.myTeams) !== myTeams) return false;
+    if (myTeams !== "All" &&
+        String(game.myTeams) !== myTeams) return false;
 
-        if(gender !== "All" && game.gender !== gender) return false;
+    if (gender !== "All" &&
+        game.gender !== gender) return false;
 
-        if(search &&
-           !game.home.toLowerCase().includes(search) &&
-           !game.visitor.toLowerCase().includes(search)) return false;
+    if (search &&
+        !game.team.toLowerCase().includes(search) &&
+        !game.home.toLowerCase().includes(search) &&
+        !game.visitor.toLowerCase().includes(search))
+        return false;
 
-        return true;
+    return true;
 
-    });
+});
 
     const weeks = {};
 
