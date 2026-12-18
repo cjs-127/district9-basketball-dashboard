@@ -284,5 +284,33 @@ function displaySchedules() {
             table.appendChild(row);
 
             const card = document.createElement("div");
+            card.className = "game-card";
+
+            card.innerHTML = `
+                <strong>${game.date}</strong><br>
+                ${game.visitor} at ${game.home}<br>
+                ${game.results || ""}
+            `;
+
+            container.appendChild(card);
+
+        });
+
+        container.appendChild(table);
+
+    });
+
+}
+
+document.querySelectorAll("select,input").forEach(element => {
+    element.addEventListener("change", displaySchedules);
+});
+
+loadSchedules();
+
+</script>
+
+</body>
+</html>
 
             
