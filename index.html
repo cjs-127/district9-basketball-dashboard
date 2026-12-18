@@ -269,37 +269,40 @@ function displaySchedules() {
         const table = document.createElement("table");
 
         table.innerHTML = `
-        <tr>
-            <th>Date</th>
-            <th>Boys/Girls</th>
-            <th>Home</th>
-            <th>Visitor</th>
-            <th>Results</th>
-        </tr>
+<tr>
+    <th>Date</th>
+    <th>Boys/Girls</th>
+    <th>FromSchedule</th>
+    <th>Home</th>
+    <th>Visitor</th>
+    <th>Results</th>
+</tr>
         `;
 
         weeks[week].forEach(game => {
 
             const row = document.createElement("tr");
 
-            row.innerHTML = `
-                <td>${game.date}</td>
-                <td>${game.gender}</td>
-                <td>${game.home}</td>
-                <td>${game.visitor}</td>
-                <td>${game.results || ""}</td>
-            `;
+row.innerHTML = `
+    <td>${game.date}</td>
+    <td>${game.gender}</td>
+    <td>${game.team}</td>
+    <td>${game.home}</td>
+    <td>${game.visitor}</td>
+    <td>${game.results || ""}</td>
+`;
 
             table.appendChild(row);
 
             const card = document.createElement("div");
             card.className = "game-card";
 
-            card.innerHTML = `
-                <strong>${game.date}</strong><br>
-                ${game.visitor} at ${game.home}<br>
-                ${game.results || ""}
-            `;
+card.innerHTML = `
+    <strong>${game.date}</strong><br>
+    ${game.visitor} at ${game.home}<br>
+    <small>From Schedule: ${game.team}</small><br>
+    ${game.results || ""}
+`;
 
             container.appendChild(card);
 
