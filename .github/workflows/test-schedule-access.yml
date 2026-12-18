@@ -1,0 +1,23 @@
+name: Test Schedule Website Access
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-access:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test boys schedule
+        run: |
+          curl -L -sS -o /dev/null \
+            -w "Boys HTTP Status: %{http_code}\n" \
+            --max-time 30 \
+            "https://d9and10sports.com/district-9-boys-basketball-schedules/"
+
+      - name: Test girls schedule
+        run: |
+          curl -L -sS -o /dev/null \
+            -w "Girls HTTP Status: %{http_code}\n" \
+            --max-time 30 \
+            "https://d9and10sports.com/district-9-girls-basketball-schedules/"
