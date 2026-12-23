@@ -1,23 +1,16 @@
-name: Test Schedule Website Access
+name: Test Schedule API Access
 
 on:
   workflow_dispatch:
 
 jobs:
-  test-access:
+  test-api:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Test boys schedule
+      - name: Test WordPress API
         run: |
           curl -L -sS -o /dev/null \
-            -w "Boys HTTP Status: %{http_code}\n" \
+            -w "WordPress API HTTP Status: %{http_code}\n" \
             --max-time 30 \
-            "https://d9and10sports.com/district-9-boys-basketball-schedules/"
-
-      - name: Test girls schedule
-        run: |
-          curl -L -sS -o /dev/null \
-            -w "Girls HTTP Status: %{http_code}\n" \
-            --max-time 30 \
-            "https://d9and10sports.com/district-9-girls-basketball-schedules/"
+            "https://d9and10sports.com/wp-json/wp/v2/search?search=basketball"
