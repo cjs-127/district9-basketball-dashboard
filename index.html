@@ -158,6 +158,7 @@ th, td {
 </div>
 
 <button onclick="loadSchedules()">🔄 Refresh</button>
+<button type="button" id="resetFilters">Reset Filters</button>
 
 </div>
 
@@ -314,10 +315,59 @@ card.innerHTML = `
 
 }
 
-document.querySelectorAll("select,input").forEach(element => {
-    element.addEventListener("change", displaySchedules);
+// Preferences are stored only in this browser on this device.
+const preferenceKey = "district9-basketball-filters-v1";
+const filterIds = ["homeAway", "played", "myTeams", "gender", "teamSearch"];
+
+function savePreferences() {
+    try {
+        const preferences = {};
+        filterIds.forEach(id => {
+            preferences[id] = document.getElementById(id).value;
+        });
+        localStorage.setItem(preferenceKey, JSON.stringify(preferences));
+    } catch (error) {
+        console.warn("Could not save preferences:", error);
+    }
+}
+
+function restorePreferences() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(preferenceKey) || "null");
+        if (!saved || typeof saved !== "object") return;
+        filterIds.forEach(id => {
+            const element = document.getElementById(id);
+            const value = saved[id];
+            if (typeof value !== "string") return;
+            if (element.tagName === "SELECT" &&
+                !Array.from(element.options).some(option => option.value === value)) return;
+            element.value = value;
+        });
+    } catch (error) {
+        console.warn("Could not restore preferences:", error);
+    }
+}
+
+filterIds.forEach(id => {
+    const element = document.getElementById(id);
+    element.addEventListener(id === "teamSearch" ? "input" : "change", () => {
+        savePreferences();
+        displaySchedules();
+    });
 });
 
+document.getElementById("resetFilters").addEventListener("click", () => {
+    filterIds.forEach(id => {
+        const element = document.getElementById(id);
+        element.value = id === "teamSearch" ? "" : "All";
+    });
+    try { localStorage.removeItem(preferenceKey); } catch (error) {
+        console.warn("Could not clear preferences:", error);
+    }
+    displaySchedules();
+});
+
+restorePreferences();
 loadSchedules();
 
 </script>
