@@ -1,0 +1,55 @@
+name: Test Browser Access
+
+on:
+  workflow_dispatch:
+
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install chromium --with-deps
+
+      - name: Test schedule pages
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          pages = {
+              "Boys": "https://d9and10sports.com/district-9-boys-basketball-schedules/",
+              "Girls": "https://d9and10sports.com/district-9-girls-basketball-schedules/"
+          }
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+
+              for name, url in pages.items():
+                  page = browser.new_page()
+
+                  try:
+                      response = page.goto(
+                          url,
+                          wait_until="domcontentloaded",
+                          timeout=30000
+                      )
+
+                      status = response.status if response else "No response"
+                      print(f"{name} HTTP Status: {status}")
+                      print(f"{name} Page Title: {page.title()}")
+
+                  except Exception as error:
+                      print(f"{name} Error: {error}")
+
+                  finally:
+                      page.close()
+
+              browser.close()
+          PY
