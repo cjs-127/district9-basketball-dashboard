@@ -92,14 +92,15 @@ th, td {
     border-radius: 8px;
 }
 
+ .mobile-tables { display: none; }
 @media(max-width:700px) {
-    table {
-        display: none;
-    }
-
-    .game-card {
-        display: block;
-    }
+    .desktop-table, .game-card { display: none; }
+    .mobile-tables { display: block; }
+    .mobile-scroll { overflow-x: auto; margin-bottom: 14px; }
+    .mobile-table { min-width: 430px; font-size: 13px; }
+    .mobile-table th, .mobile-table td { padding: 7px 6px; }
+    .mobile-table td:first-child { white-space: nowrap; }
+    .mobile-group { margin: 14px 0 6px; font-size: 15px; }
 }
 </style>
 </head>
@@ -256,7 +257,10 @@ function displaySchedules() {
     });
 
     Object.keys(weeks).forEach(week => {
-    weeks[week].sort((a, b) => a.date.localeCompare(b.date));
+    weeks[week].sort((a, b) => {
+        const rank = g => g.gender === "Boys" ? 0 : g.gender === "Girls" ? 1 : 2;
+        return rank(a) - rank(b) || a.date.localeCompare(b.date);
+    });
 });
     Object.keys(weeks).sort().forEach(week => {
 
@@ -268,6 +272,7 @@ function displaySchedules() {
         container.appendChild(weekDiv);
 
         const table = document.createElement("table");
+        table.className = "desktop-table";
 
         table.innerHTML = `
 <tr>
@@ -311,62 +316,77 @@ card.innerHTML = `
 
         container.appendChild(table);
 
+        const mobile = document.createElement("div");
+        mobile.className = "mobile-tables";
+        const shortDate = iso => {
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+            return match ? `${Number(match[2])}/${Number(match[3])}` : (iso || "TBA");
+        };
+        for (const group of ["Boys", "Girls"]) {
+            const matches = weeks[week].filter(g => g.gender === group);
+            if (!matches.length) continue;
+            const heading = document.createElement("h3");
+            heading.className = "mobile-group";
+            heading.textContent = `${group} (${matches.length})`;
+            mobile.appendChild(heading);
+            const scroll = document.createElement("div");
+            scroll.className = "mobile-scroll";
+            const mobileTable = document.createElement("table");
+            mobileTable.className = "mobile-table";
+            const header = document.createElement("tr");
+            ["Date", "Home", "Away", "Result"].forEach(label => {
+                const th = document.createElement("th");
+                th.textContent = label;
+                header.appendChild(th);
+            });
+            mobileTable.appendChild(header);
+            matches.forEach(game => {
+                const tr = document.createElement("tr");
+                [shortDate(game.date), game.home, game.visitor, game.results || ""].forEach(value => {
+                    const td = document.createElement("td");
+                    td.textContent = value == null ? "" : String(value);
+                    tr.appendChild(td);
+                });
+                mobileTable.appendChild(tr);
+            });
+            scroll.appendChild(mobileTable);
+            mobile.appendChild(scroll);
+        }
+        container.appendChild(mobile);
+
     });
 
 }
 
-// Preferences are stored only in this browser on this device.
 const preferenceKey = "district9-basketball-filters-v1";
 const filterIds = ["homeAway", "played", "myTeams", "gender", "teamSearch"];
-
 function savePreferences() {
     try {
-        const preferences = {};
-        filterIds.forEach(id => {
-            preferences[id] = document.getElementById(id).value;
-        });
-        localStorage.setItem(preferenceKey, JSON.stringify(preferences));
-    } catch (error) {
-        console.warn("Could not save preferences:", error);
-    }
+        const prefs = {};
+        filterIds.forEach(id => prefs[id] = document.getElementById(id).value);
+        localStorage.setItem(preferenceKey, JSON.stringify(prefs));
+    } catch (e) { console.warn("Preferences not saved", e); }
 }
-
 function restorePreferences() {
     try {
-        const saved = JSON.parse(localStorage.getItem(preferenceKey) || "null");
-        if (!saved || typeof saved !== "object") return;
+        const prefs = JSON.parse(localStorage.getItem(preferenceKey) || "null");
+        if (!prefs || typeof prefs !== "object") return;
         filterIds.forEach(id => {
-            const element = document.getElementById(id);
-            const value = saved[id];
+            const el = document.getElementById(id), value = prefs[id];
             if (typeof value !== "string") return;
-            if (element.tagName === "SELECT" &&
-                !Array.from(element.options).some(option => option.value === value)) return;
-            element.value = value;
+            if (el.tagName === "SELECT" && !Array.from(el.options).some(o => o.value === value)) return;
+            el.value = value;
         });
-    } catch (error) {
-        console.warn("Could not restore preferences:", error);
-    }
+    } catch (e) { console.warn("Preferences not restored", e); }
 }
-
-filterIds.forEach(id => {
-    const element = document.getElementById(id);
-    element.addEventListener(id === "teamSearch" ? "input" : "change", () => {
-        savePreferences();
-        displaySchedules();
-    });
-});
-
+filterIds.forEach(id => document.getElementById(id).addEventListener(
+    id === "teamSearch" ? "input" : "change", () => { savePreferences(); displaySchedules(); }
+));
 document.getElementById("resetFilters").addEventListener("click", () => {
-    filterIds.forEach(id => {
-        const element = document.getElementById(id);
-        element.value = id === "teamSearch" ? "" : "All";
-    });
-    try { localStorage.removeItem(preferenceKey); } catch (error) {
-        console.warn("Could not clear preferences:", error);
-    }
+    filterIds.forEach(id => document.getElementById(id).value = id === "teamSearch" ? "" : "All");
+    try { localStorage.removeItem(preferenceKey); } catch (e) {}
     displaySchedules();
 });
-
 restorePreferences();
 loadSchedules();
 
