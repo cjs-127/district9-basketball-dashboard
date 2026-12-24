@@ -113,8 +113,8 @@
         "home":  "Cranberry",
         "visitor":  "A-C Valley",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "L 46-78",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
@@ -743,41 +743,11 @@
         "home":  "Elk County Catholic",
         "visitor":  "Bradford",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "L 45-62",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
-    },
-    {
-        "week":  "2026-12-28",
-        "date":  "2026-12-28",
-        "gender":  "Boys",
-        "team":  "Bradford",
-        "opponent":  "Eisenhower",
-        "home":  "Eisenhower",
-        "visitor":  "Bradford",
-        "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
-        "myTeams":  0,
-        "leagueGame":  "No",
-        "note":  "Dahlstrom Holiday Tournament at Eisenhower High School"
-    },
-    {
-        "week":  "2026-12-28",
-        "date":  "2026-12-29",
-        "gender":  "Boys",
-        "team":  "Bradford",
-        "opponent":  "TBA",
-        "home":  "Bradford",
-        "visitor":  "TBA",
-        "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
-        "myTeams":  0,
-        "leagueGame":  "No",
-        "note":  "Dahlstrom Holiday Tournament at Eisenhower High School"
     },
     {
         "week":  "2027-01-04",
@@ -1103,8 +1073,8 @@
         "home":  "Port Allegany",
         "visitor":  "Brockway",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "L 45-55",
+        "played":  1,
         "myTeams":  1,
         "leagueGame":  "No",
         "note":  ""
@@ -2723,8 +2693,8 @@
         "home":  "Clearfield",
         "visitor":  "Penns Valley",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 60-49",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
@@ -3383,8 +3353,8 @@
         "home":  "Cranberry",
         "visitor":  "A-C Valley",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 78-46",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
@@ -4703,8 +4673,8 @@
         "home":  "Elk County Catholic",
         "visitor":  "Bradford",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 62-45",
+        "played":  1,
         "myTeams":  1,
         "leagueGame":  "Yes",
         "note":  ""
@@ -4714,15 +4684,15 @@
         "date":  "2026-12-29",
         "gender":  "Boys",
         "team":  "Elk County Catholic",
-        "opponent":  "TBA",
+        "opponent":  "Ridgway",
         "home":  "Elk County Catholic",
-        "visitor":  "TBA",
+        "visitor":  "Ridgway",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -4737,7 +4707,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -5689,15 +5659,15 @@
         "date":  "2026-12-29",
         "gender":  "Boys",
         "team":  "Johnsonburg",
-        "opponent":  "TBA",
+        "opponent":  "St. Marys",
         "home":  "Johnsonburg",
-        "visitor":  "TBA",
+        "visitor":  "St. Marys",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -5712,7 +5682,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2027-01-04",
@@ -6683,8 +6653,8 @@
         "home":  "Keystone",
         "visitor":  "Rocky Grove",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 67-51",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "No",
         "note":  ""
@@ -8633,8 +8603,8 @@
         "home":  "Port Allegany",
         "visitor":  "Brockway",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 55-45",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "No",
         "note":  ""
@@ -9634,15 +9604,15 @@
         "date":  "2026-12-29",
         "gender":  "Boys",
         "team":  "Ridgway",
-        "opponent":  "TBA",
+        "opponent":  "Elk County Catholic",
         "home":  "Ridgway",
-        "visitor":  "TBA",
+        "visitor":  "Elk County Catholic",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -9657,7 +9627,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2027-01-04",
@@ -10279,15 +10249,15 @@
         "date":  "2026-12-29",
         "gender":  "Boys",
         "team":  "St. Marys",
-        "opponent":  "TBA",
+        "opponent":  "Johnsonburg",
         "home":  "St. Marys",
-        "visitor":  "TBA",
+        "visitor":  "Johnsonburg",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -10302,7 +10272,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2027-01-04",
@@ -11599,15 +11569,15 @@
         "date":  "2026-12-23",
         "gender":  "Girls",
         "team":  "Brockway",
-        "opponent":  "TBA",
+        "opponent":  "DuBois Central Catholic",
         "home":  "Brockway",
-        "visitor":  "TBA",
+        "visitor":  "DuBois Central Catholic",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "L 13-38",
+        "played":  1,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Brookville Christmas Tournament at Brookville Area High School, Main Gym"
+        "note":  "Brookville Christmas Tournament at Brookville"
     },
     {
         "week":  "2027-01-04",
@@ -11899,15 +11869,15 @@
         "date":  "2026-12-23",
         "gender":  "Girls",
         "team":  "Brookville",
-        "opponent":  "TBA",
+        "opponent":  "DuBois",
         "home":  "Brookville",
-        "visitor":  "TBA",
+        "visitor":  "DuBois",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 53-43",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "No",
-        "note":  "Brookville Christmas Tournament at Brookville Area High School, Main Gym"
+        "note":  "Brookville Christmas Tournament at Brookville"
     },
     {
         "week":  "2027-01-04",
@@ -12248,8 +12218,8 @@
         "home":  "Cameron County",
         "visitor":  "Port Allegany",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 45-33",
+        "played":  1,
         "myTeams":  1,
         "leagueGame":  "Yes",
         "note":  ""
@@ -13208,8 +13178,8 @@
         "home":  "Penns Valley",
         "visitor":  "Clearfield",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "W 81-56",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
@@ -13883,8 +13853,8 @@
         "home":  "Lakeview",
         "visitor":  "Cranberry",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "W 42-29",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "No",
         "note":  ""
@@ -14539,15 +14509,15 @@
         "date":  "2026-12-23",
         "gender":  "Girls",
         "team":  "DuBois",
-        "opponent":  "TBA",
+        "opponent":  "Brookville",
         "home":  "DuBois",
-        "visitor":  "TBA",
+        "visitor":  "Brookville",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "L 43-53",
+        "played":  1,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Brookville Christmas Tournament at Brookville Area High School, Main Gym"
+        "note":  "Brookville Christmas Tournament at Brookville"
     },
     {
         "week":  "2027-01-04",
@@ -14884,15 +14854,15 @@
         "date":  "2026-12-23",
         "gender":  "Girls",
         "team":  "DuBois Central Catholic",
-        "opponent":  "TBA",
+        "opponent":  "Brockway",
         "home":  "DuBois Central Catholic",
-        "visitor":  "TBA",
+        "visitor":  "Brockway",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "W 38-13",
+        "played":  1,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Brookville Christmas Tournament at Brookville Area High School, Main Gym"
+        "note":  "Brookville Christmas Tournament at Brookville"
     },
     {
         "week":  "2027-01-04",
@@ -15169,15 +15139,15 @@
         "date":  "2026-12-29",
         "gender":  "Girls",
         "team":  "Elk County Catholic",
-        "opponent":  "TBA",
+        "opponent":  "St. Marys",
         "home":  "Elk County Catholic",
-        "visitor":  "TBA",
+        "visitor":  "St. Marys",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -15192,7 +15162,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -15533,8 +15503,8 @@
         "home":  "Rocky Grove",
         "visitor":  "Forest Area",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "L 27-43",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "No",
         "note":  ""
@@ -16159,15 +16129,15 @@
         "date":  "2026-12-29",
         "gender":  "Girls",
         "team":  "Johnsonburg",
-        "opponent":  "TBA",
+        "opponent":  "Ridgway",
         "home":  "Johnsonburg",
-        "visitor":  "TBA",
+        "visitor":  "Ridgway",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -16182,7 +16152,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2027-01-04",
@@ -18128,8 +18098,8 @@
         "home":  "Northern Potter",
         "visitor":  "Otto-Eldred",
         "homeAway":  "Home",
-        "results":  "",
-        "played":  0,
+        "results":  "L 28-53",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
@@ -18773,8 +18743,8 @@
         "home":  "Northern Potter",
         "visitor":  "Otto-Eldred",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "W 53-28",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
@@ -19118,8 +19088,8 @@
         "home":  "Cameron County",
         "visitor":  "Port Allegany",
         "homeAway":  "Away",
-        "results":  "",
-        "played":  0,
+        "results":  "L 33-45",
+        "played":  1,
         "myTeams":  0,
         "leagueGame":  "Yes",
         "note":  ""
@@ -20104,15 +20074,15 @@
         "date":  "2026-12-29",
         "gender":  "Girls",
         "team":  "Ridgway",
-        "opponent":  "TBA",
+        "opponent":  "Johnsonburg",
         "home":  "Ridgway",
-        "visitor":  "TBA",
+        "visitor":  "Johnsonburg",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -20127,7 +20097,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2027-01-04",
@@ -20704,15 +20674,15 @@
         "date":  "2026-12-29",
         "gender":  "Girls",
         "team":  "St. Marys",
-        "opponent":  "TBA",
+        "opponent":  "Elk County Catholic",
         "home":  "St. Marys",
-        "visitor":  "TBA",
+        "visitor":  "Elk County Catholic",
         "homeAway":  "Home",
         "results":  "",
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2026-12-28",
@@ -20727,7 +20697,7 @@
         "played":  0,
         "myTeams":  1,
         "leagueGame":  "No",
-        "note":  "Elk County Tournament at St. Marys Area Senior High School, Gym"
+        "note":  "Elk County Tournament at St. Marys"
     },
     {
         "week":  "2027-01-04",
